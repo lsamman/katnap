@@ -74,7 +74,7 @@
   // glow: red, green, blue and how much air
   var WORLDS = { mars: ["Mars", "Its volcano Olympus Mons is about two and a half times as tall as Everest.", [1, .67, .47, .5], .46], moon: ["The Moon", "The same side always faces us.", [.88, .86, .89, 0], .02], jupiter: ["Jupiter", "The Great Red Spot is a storm wider than Earth.", [1, .85, .69, .56], .7], earth: ["Earth", "The only world known to have cats.", [.5, .77, 1, .94], .5], europa: ["Europa", "There’s probably an ocean under the ice.", [.91, .88, .85, 0], .36], io: ["Io", "The most volcanic world in the Solar System.", [1, .89, .48, .25], .28] };
   var maps = {};
-  function map(id) { return maps[id] = maps[id] || new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = "worlds/" + id + ".webp"; }); }
+  function map(id) { return maps[id] = maps[id] || new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = "worlds/" + id + ".webp?691a9037"; }); }
   function Planet(canvas, id, shape) {
     var x = gl2(canvas, WORLD, ["size", "centre", "glow", "big", "spin", "unit", "ring", "LENS"]), self = this; this.spin = WORLDS[id][3]; this.push = 0; this.drop = 0; this.ready = 0; this.id = id;
     if (!x) { canvas.classList.add("plain"); this.go = function () { return Promise.resolve(); }; return; }
