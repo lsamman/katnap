@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KatNap</title>
+<meta name="description" content="A free operating system about space and cats. A desktop for your PC, a console for your TV, and a Kat that lives in both.">
+<meta name="theme-color" content="#0d0a1e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="KatNap">
+<meta property="og:description" content="A free operating system about space and cats.">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<script src="early.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to the page</a>
+<nav class="island" id="island" aria-label="Sections">
+  <a class="home" href="#top" aria-label="KatNap, top of the page"><img src="icon.svg" alt="" width="30" height="30"></a>
+  <span class="bead" id="bead" aria-hidden="true"></span>
+  <a class="tab" href="#desktop">Desktop</a>
+  <a class="tab" href="#console">Console</a>
+  <a class="tab" href="#your-kat">Your Kat</a>
+  <a class="tab" href="#notes">What’s new</a>
+  <a class="tab" href="#download">Download</a>
+</nav>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="words">
+    <h1 aria-label="KatNap"><span>K</span><span>a</span><span>t</span><span>N</span><span>a</span><span>p</span></h1>
+    <p class="lead">A free operating system about space and cats. A desktop for your PC, a console for your TV, and a Kat that lives in both.</p>
+    <div class="row">
+      <a class="button go" href="#download">Download KatNap</a>
+      <a class="button" href="#your-kat">Make your Kat</a>
+    </div>
+  </div>
+  <div class="napper" id="napper"></div>
+  <canvas class="world" id="heroWorld" aria-hidden="true"></canvas>
+  <button class="where" id="travel" aria-label="Fly to another world"><b id="worldName">Mars</b><span id="worldFact"></span></button>
+</section>
+
+<section class="desktop" id="desktop">
+  <div class="intro">
+    <h2>A desktop by starlight</h2>
+    <p>The menu bar is on top, the dock is below, and stars twinkle behind your windows. Light mode is cosmic latte, the average colour of the universe.</p>
+  </div>
+  <div class="tilt" id="tilt">
+    <div class="screen" id="compare">
+      <img src="desk-dark.webp" alt="The KatNap desktop in dark mode: a file window of see-through glass over a sunset on the Moon, with Earth behind it" width="1440" height="900">
+      <img class="lit" src="desk-light.webp" alt="" width="1440" height="900">
+      <i class="seam" aria-hidden="true"><i></i></i>
+      <input type="range" id="light" min="0" max="100" value="50" aria-label="How much of the screen is in light mode">
+    </div>
+  </div>
+  <p class="cap">Drag across the screen to turn the light on.</p>
+  <ul class="coats" aria-label="The five dark coats">
+    <li style="--a:#10202f;--b:#1c2733;--c:#c8500e;--d:#ffb066">Night Prowl</li>
+    <li style="--a:#111115;--b:#2e2137;--c:#c74a00;--d:#db904e">Tortoiseshell</li>
+    <li style="--a:#1f004e;--b:#403479;--c:#7d55e0;--d:#b9a8ff">Andromeda</li>
+    <li style="--a:#000000;--b:#2d2a60;--c:#b92728;--d:#8aa6da">Event Horizon</li>
+    <li style="--a:#222222;--b:#6b1135;--c:#c7173d;--d:#fed051">Supernova</li>
+  </ul>
+</section>
+
+<section class="glass" id="glass" aria-labelledby="glassTitle">
+  <canvas id="lens" tabindex="0" role="img" aria-label="A piece of glass you can move with the pointer or the arrow keys. It bends the picture behind it."></canvas>
+  <div class="glassText">
+    <h2 id="glassTitle">Glass that bends light</h2>
+    <p>This is the same glass that menus, windows and buttons are made of. Push it around: it stretches, wobbles and settles, as it does in KatNap.</p>
+    <div class="knobs">
+      <label>Clarity <input type="range" id="gClear" min="0" max="100" value="100"></label>
+      <label>Bend <input type="range" id="gBend" min="0" max="100" value="60"></label>
+      <label>Tint <input type="range" id="gTint" min="0" max="100" value="12"></label>
+      <label>Colour at the edge <input type="range" id="gFringe" min="0" max="100" value="50"></label>
+    </div>
+  </div>
+</section>
+
+<section class="console" id="console">
+  <div class="intro">
+    <h2>Pick up a controller and the desktop becomes a console</h2>
+    <p>Your games circle a planet. Your friends’ Kats lie on it, and they show what everyone is playing on Steam and Epic.</p>
+  </div>
+  <div class="tv" id="tv" tabindex="0" role="group" aria-label="The console's Home screen, with made-up games. Use the left and right arrow keys.">
+    <div class="tvback" id="tvback"></div>
+    <div class="tvtext" aria-live="polite"><b id="gameName"></b><span id="gameNote"></span></div>
+    <div class="ring" id="ring"></div>
+    <canvas class="world" id="tvWorld" aria-hidden="true"></canvas>
+    <div class="friends" id="friends"></div>
+    <div class="tvkeys"><button id="tvPrev" aria-label="Previous game">◀</button><button id="tvNext" aria-label="Next game">▶</button><span>Drag, or use the arrow keys. These games are made up.</span></div>
+  </div>
+  <ul class="facts">
+    <li><b>Steam and Epic Games</b> are there from the start. Get more apps with nothing but a controller.</li>
+    <li><b>Windows games</b> run through Proton, which comes with it.</li>
+    <li><b>A menu over your game</b> holds volume, music, friends and brightness, so you never have to quit.</li>
+    <li><b>Your Time</b> counts the hours in every app and stays on your machine.</li>
+  </ul>
+</section>
+
+<section class="away" id="away" aria-labelledby="awayTitle">
+  <canvas id="saturn" aria-hidden="true"></canvas>
+  <div class="intro">
+    <h2 id="awayTitle">Leave it alone and it looks at planets</h2>
+    <p>When you walk away, KatNap drifts to Saturn, Jupiter or another world. The moons circle at their true relative speeds.</p>
+  </div>
+</section>
+
+<section class="katpart" id="your-kat">
+  <div class="intro">
+    <h2>Every KatNap has a Kat</h2>
+    <p>Yours lives in the menu bar and on the console. Friends see it on their screens, next to the game you’re playing.</p>
+  </div>
+  <ul class="habits" id="habits">
+    <li><div data-kat="KAT" data-do="music"></div><b>Nods along</b><span>when a song plays</span></li>
+    <li><div data-kat="Mika" data-do="game"></div><b>Plays</b><span>when you play</span></li>
+    <li><div data-kat="Salem" data-do="nap"></div><b>Naps</b><span>when you’re away</span></li>
+    <li><div data-kat="Pixel" data-do="dress"></div><b>Dresses up</b><span>for holidays, and for hours played</span></li>
+  </ul>
+  <div class="intro makerIntro">
+    <h2 id="title">Make your Kat</h2>
+    <p id="lead">You don’t need KatNap for this. Make one here, and friends who use KatNap 0.2 can see it.</p>
+  </div>
+  <section class="guest" id="guest" hidden aria-labelledby="guestName">
+    <img id="guestPic" alt="" width="200" height="200">
+    <div>
+      <h3 id="guestName"></h3>
+      <p>On KatNap? Save the file and open it, and this Kat joins your litter.</p>
+      <div class="row">
+        <button class="go" id="guestFile">Save the .kat file</button>
+        <button id="guestCard">Save the card</button>
+        <button id="guestCopy">Start from this Kat</button>
+        <button id="guestClose">Make my own</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="maker">
+    <section class="stage" aria-label="Your Kat">
+      <div class="scene" id="scene">
+        <img class="moon" src="moon.webp" alt="" loading="lazy">
+        <img class="kat" id="kat" alt="">
+        <img class="kat" id="blink" alt="" aria-hidden="true">
+        <img class="pic" id="pic" alt="">
+      </div>
+      <div class="under">
+        <label for="name">Name</label>
+        <input id="name" maxlength="16" autocomplete="off" spellcheck="false">
+        <button id="undo" disabled>Undo</button>
+        <button id="surprise">Surprise me</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Parts of your Kat">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Parts"></div>
+      <div class="chips" id="chips" role="tablist" aria-label="Which part"></div>
+      <div class="options" id="options" role="tabpanel" tabindex="-1"></div>
+    </section>
+  </div>
+
+  <section class="share" aria-labelledby="shareTitle">
+    <h3 class="mid" id="shareTitle">Show it to your friends</h3>
+    <div class="ways">
+      <div class="way">
+        <h4>With Steam friends</h4>
+        <ol>
+          <li><p>Copy your Kat’s code.</p><button class="go" id="copyCode">Copy the code</button></li>
+          <li><p>Paste it anywhere in the Summary of your Steam profile, and save.</p><a class="button" href="https://steamcommunity.com/my/edit/info" target="_blank" rel="noopener noreferrer">Edit my Steam profile</a></li>
+          <li><p>Your profile has to be public. KatNap looks once a day, so your Kat shows up on your friends’ screens by tomorrow.</p></li>
+        </ol>
+      </div>
+      <div class="way">
+        <h4>With Epic friends, or anyone else</h4>
+        <p>Epic has no place in a profile for a code, so send your Kat yourself. Friends scan the card, or open the file.</p>
+        <div class="row">
+          <button class="go" id="saveCard">Save the card</button>
+          <button id="saveFile">Save the .kat file</button>
+          <button id="copyLink">Copy a link</button>
+        </div>
+        <img id="cardPic" alt="" width="256" height="346">
+      </div>
+      <div class="way">
+        <h4>As your own picture</h4>
+        <p>Choose its expression, pose and background under Picture, above.</p>
+        <div class="row">
+          <button class="go" id="savePic">Save the picture</button>
+          <button id="saveClear">Save it without a background</button>
+        </div>
+        <img id="squarePic" alt="" width="200" height="200">
+      </div>
+    </div>
+  </section>
+</section>
+
+<section class="notes" id="notes">
+  <h2>What’s new</h2>
+  <div class="log"><article class="rel"><header><b>0.2</b><span>In the works</span><time>December 2026</time></header><div class="what"><p>Your Kat grows up, and your games go into orbit.</p><h3>Built so far</h3><ul><li>A full Kat maker with 47 things to change, plus expressions, poses and backgrounds for a profile picture</li><li>Share a Kat by QR code, photo, file or link, and keep your friends’ Kats in your litter</li><li>Games circle the planet on Home, and every game has its own page with its hours, friends and artwork</li><li>Settings for each game: frame limit, power, brightness and controller layout</li><li>Glass that stretches, wobbles and lights up when you press it</li><li>The song that’s playing sits in the top bar, and your Kat nods along to it</li><li>Quick look, a nap timer, phone link, window layouts, and Windows programs with a double click</li><li>Larger text, high contrast, colour filters and a screen reader</li><li>Move everything to a new PC with one file</li></ul><h3>Still to come</h3><ul><li>Installing to a disk, with a first-start setup</li><li>NVIDIA graphics drivers, picked for you</li><li>Undoing an update from the start-up menu</li></ul></div></article>
+<article class="rel"><header><b>0.1</b><span>Félicette</span><time>23 December 2026</time></header><div class="what"><p>The first KatNap that starts. It’s named after the first cat in space, who flew in 1963.</p><h3>New</h3><ul><li>A desktop with a menu bar, a dock and liquid glass, in cosmic latte or one of five dark coats</li><li>A console for the TV: Home, Library, Get Apps, Your Time and Settings, all by controller</li><li>A menu over your running game, with volume, brightness, music, friends and X</li><li>Your own Kat in the menu bar, and friends’ Kats on 32 worlds</li><li>Planets and their moons while you’re away</li><li>Steam and Epic Games ready to open, and Proton for Windows games</li></ul><h3>Good to know</h3><ul><li>It runs from a USB stick or in a virtual machine, and forgets everything when you turn it off</li><li>No NVIDIA driver yet</li></ul></div></article></div>
+</section>
+
+<section class="dawn" id="download">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="waker" id="waker"></div>
+  <canvas class="world" id="dawnWorld" aria-hidden="true"></canvas>
+  <div class="morning">
+    <h2>Good morning. Ready to try it?</h2>
+    <p>KatNap 0.1 Félicette is an early look. It runs from a USB stick or in a virtual machine, and it can’t install itself yet. Nothing is kept when you turn it off.</p>
+    <div class="get"><span class="soon">Download coming soon</span></div>
+    <div class="three">
+      <div><h3>What you need</h3><ul><li>A 64-bit PC</li><li>AMD or Intel graphics. NVIDIA comes with 0.2</li><li>An empty USB stick of 4 GB or more, or a virtual machine</li></ul></div>
+      <div><h3>How to start it</h3><ol><li>Download the file.</li><li>Write it to the stick with <a href="https://etcher.balena.io/" rel="noopener noreferrer">balenaEtcher</a>. This erases the stick.</li><li>Restart, and choose the stick in your PC’s start-up menu.</li></ol></div>
+      <div><h3>Before you do</h3><p>So far KatNap has only been tested in a virtual machine. It’s young, so don’t trust it with anything important yet.</p></div>
+    </div>
+    <details><summary>Check your download</summary><p>The file’s SHA-256 should be:</p><code>898622a8d9a727d89204541c35a6a5519937b49c704747da9d01c64dbd4bd5b2</code></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>KatNap is based on Arch Linux and KDE Plasma. This page keeps your Kat in your own browser and sends it nowhere.</p>
+  <p>Not connected with Valve, Epic Games, Arch Linux, KDE or NASA. Worlds redrawn from public NASA and USGS maps, <a href="worlds.txt">credited here</a>. Text in <a href="inter-licence.txt">Inter</a> and <a href="unbounded-licence.txt">Unbounded</a>.</p>
+</footer>
+<div id="say" role="status" aria-live="polite"></div>
+<script src="qr.js"></script>
+<script src="kat.js"></script>
+<script src="app.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

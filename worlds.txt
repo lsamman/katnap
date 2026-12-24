@@ -1,0 +1,24 @@
+# Where the worlds come from
+
+Each picture was redrawn by `draw.py` from a public map made by NASA, USGS and their mission teams. NASA and USGS
+material is generally free to use with credit, and none of them endorses KatNap.
+
+| World | Source map | Credit |
+|---|---|---|
+| Mercury | PIA17386, enhanced colour | NASA / Johns Hopkins APL / Carnegie Institution of Washington (MESSENGER) |
+| Earth | Blue Marble | NASA Goddard Space Flight Center |
+| The Moon | LROC colour map | NASA Goddard Scientific Visualization Studio / LRO |
+| Venus, Mars, Io, Europa, Ganymede, Callisto, Saturn, Neptune, Miranda, Ariel, Umbriel, Titania, Oberon | NASA 3D Resources, Images and Textures | NASA / JPL-Caltech (Magellan, Viking, Voyager, Galileo) |
+| Ceres | PIA20354 | NASA / JPL-Caltech / UCLA / MPS / DLR / IDA (Dawn) |
+| Jupiter | PIA07782 | NASA / JPL / Space Science Institute (Cassini) |
+| Mimas, Enceladus, Tethys, Dione, Rhea, Iapetus | PIA18434 to PIA18439 | NASA / JPL-Caltech / Space Science Institute / Lunar and Planetary Institute (Cassini) |
+| Titan | PIA19658 | NASA / JPL-Caltech / Space Science Institute (Cassini) |
+| Triton | PIA18668 | NASA / JPL-Caltech / Lunar and Planetary Institute (Voyager 2) |
+| Pluto | Global mosaic, 300 m, July 2017 | NASA / Johns Hopkins APL / Southwest Research Institute / LPI / USGS (New Horizons) |
+| Charon | PIA19866 | NASA / Johns Hopkins APL / Southwest Research Institute (New Horizons) |
+
+**Not from a map:** Uranus is nearly blank, so it's drawn from its true colours. Eris, Haumea and Makemake have never
+been photographed up close, so they're drawn from what's known about them. Earth's clouds are drawn too.
+
+**Filled in:** Callisto, Triton, Pluto, Charon and Uranus's moons were only partly photographed. The gaps show other
+ground from the same world. Colours on worlds with only black and white maps come from their known colours.
