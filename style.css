@@ -96,6 +96,10 @@ h1 span:nth-child(2) { animation-delay: 0.06s; } h1 span:nth-child(3) { animatio
 .adrift .in > .body, .adrift .in > .face { animation: adrift 2.2s ease-in-out infinite; }
 .nod .face { animation: nod 0.62s ease-in-out infinite; } .nod .tail { animation-duration: 2.48s; }
 
+.film { padding: clamp(80px, 12vh, 140px) 24px 0; }
+.film video { display: block; width: 100%; max-width: 1180px; height: auto; aspect-ratio: 16 / 9; margin: 46px auto 0; background: #000; border-radius: clamp(12px, 1.8vw, 24px); box-shadow: 0 0 0 1px #ffffff2e, 0 40px 110px #7a3a8c4d; }
+.film video:focus-visible { outline: 3px solid #ffb066; outline-offset: 6px; }
+
 /* The desktop: the screen opens like a lid */
 .desktop { padding: clamp(90px, 14vh, 170px) 0 90px; }
 .tilt { perspective: 1500px; max-width: 1180px; margin: 54px auto 0; padding: 0 24px; --p: 1; }

@@ -6,13 +6,13 @@
 <title>KatNap</title>
 <meta name="description" content="A free operating system about space and cats. A desktop for your PC, a console for your TV, and a Kat that lives in both.">
 <meta name="theme-color" content="#0d0a1e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta property="og:title" content="KatNap">
 <meta property="og:description" content="A free operating system about space and cats.">
 <link rel="icon" href="icon.svg">
 <link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <script src="early.js?1230a373"></script>
-<link rel="stylesheet" href="style.css?4de84f53">
+<link rel="stylesheet" href="style.css?75b53c6a">
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -34,12 +34,19 @@
     <p class="lead">A free operating system about space and cats. A desktop for your PC, a console for your TV, and a Kat that lives in both.</p>
     <div class="row">
       <a class="button go" href="#download">Download KatNap</a>
+      <a class="button" href="#trailer">Watch the trailer</a>
       <a class="button" href="#your-kat">Make your Kat</a>
     </div>
   </div>
   <div class="napper" id="napper"></div>
   <canvas class="world" id="heroWorld" aria-hidden="true"></canvas>
   <button class="where" id="travel" aria-label="Fly to another world"><b id="worldName">Mars</b><span id="worldFact"></span></button>
+</section>
+
+<section class="film" id="trailer" aria-labelledby="filmTitle">
+  <div class="intro"><h2 id="filmTitle">KatNap in one minute</h2></div>
+  <video id="film" controls playsinline preload="none" poster="trailer.webp?fdbafb51" src="trailer.mp4?aac49bbd" width="1920" height="1080" aria-label="The KatNap trailer. It has music and short captions, and no speech."></video>
+  <p class="cap">Every game in it is free to play, with openly licensed artwork. <a href="https://github.com/lsamman/katnap-os#credits" rel="noopener noreferrer">Who made it</a></p>
 </section>
 
 <section class="desktop" id="desktop">
@@ -49,8 +56,8 @@
   </div>
   <div class="tilt" id="tilt">
     <div class="screen" id="compare">
-      <img src="desk-dark.webp" alt="The KatNap desktop in dark mode: a file window of see-through glass over a sunset on the Moon, with Earth behind it" width="1440" height="900">
-      <img class="lit" src="desk-light.webp" alt="" width="1440" height="900">
+      <img src="desk-dark.webp?448fef7d" alt="The KatNap desktop in dark mode: a file window of see-through glass over a sunset on the Moon, with Earth behind it" width="1440" height="900">
+      <img class="lit" src="desk-light.webp?70f1a384" alt="" width="1440" height="900">
       <i class="seam" aria-hidden="true"><i></i></i>
       <input type="range" id="light" min="0" max="100" step="any" value="50" aria-label="How much of the screen is in light mode">
     </div>
@@ -140,7 +147,7 @@
   <div class="maker">
     <section class="stage" aria-label="Your Kat">
       <div class="scene" id="scene">
-        <img class="moon" src="moon.webp" alt="" loading="lazy">
+        <img class="moon" src="moon.webp?7a75641a" alt="" loading="lazy">
         <img class="kat" id="kat" alt="">
         <img class="kat" id="blink" alt="" aria-hidden="true">
         <img class="pic" id="pic" alt="">
@@ -196,7 +203,8 @@
 
 <section class="notes" id="notes">
   <h2>What’s new</h2>
-  <div class="log"><article class="rel"><header><b>0.2.1</b><span>First update</span><time>24 December 2026</time></header><div class="what"><p>The console becomes yours to arrange, and the weather moves in. If you already have KatNap, get this under Settings, Updates, then restart once.</p><h3>New</h3><ul><li>Weather, if you want it: a card on the desktop, in the top bar, on the console’s Home or in its top island. You pick the place, the units, the look and what it shows, and your Kat tells you when to take an umbrella.</li><li>Choose how games look in the console: a border in five colours or your Kat’s own, rounder or sharper corners, bigger or smaller pictures, names always on, and your own highlight colour</li><li>Give every button and key a job of your own, with shortcuts for Home, the Library, the desktop, volume and the planets</li><li>A pin in the social panel keeps the page open in the background, so a video keeps playing after you close the panel and while you play</li></ul><h3>Fixed</h3><ul><li>Clicking the top of the social panel no longer presses what’s behind it</li><li>Nintendo controllers show the right letters beside every action</li><li>The highlight on the first game in the Library is no longer cut off</li><li>KatNap asks for a restart after an update to its own parts. Until now it kept the old ones running and didn’t say so.</li></ul><h3>Good to know</h3><ul><li>KatNap never looks up where you are. It sends the place you choose to Open-Meteo.com, rounded to about a kilometre, and only while something shows the weather.</li><li>When you open a pinned page over a game, it loads again there. YouTube carries on at the same second.</li></ul></div></article>
+  <div class="log"><article class="rel"><header><b>0.2.2</b><span>New view of home</span><time>24 December 2026</time></header><div class="what"><p>A small update with one new picture.</p><h3>New</h3><ul><li>Earthset, the wallpaper, is now made from NASA’s own maps, so the Earth and the Moon look like the real ones</li><li>The drawn version is still there, as "Earthset, drawn" among the wallpapers</li></ul></div></article>
+<article class="rel"><header><b>0.2.1</b><span>First update</span><time>24 December 2026</time></header><div class="what"><p>The console becomes yours to arrange, and the weather moves in. If you already have KatNap, get this under Settings, Updates, then restart once.</p><h3>New</h3><ul><li>Weather, if you want it: a card on the desktop, in the top bar, on the console’s Home or in its top island. You pick the place, the units, the look and what it shows, and your Kat tells you when to take an umbrella.</li><li>Choose how games look in the console: a border in five colours or your Kat’s own, rounder or sharper corners, bigger or smaller pictures, names always on, and your own highlight colour</li><li>Give every button and key a job of your own, with shortcuts for Home, the Library, the desktop, volume and the planets</li><li>A pin in the social panel keeps the page open in the background, so a video keeps playing after you close the panel and while you play</li></ul><h3>Fixed</h3><ul><li>Clicking the top of the social panel no longer presses what’s behind it</li><li>Nintendo controllers show the right letters beside every action</li><li>The highlight on the first game in the Library is no longer cut off</li><li>KatNap asks for a restart after an update to its own parts. Until now it kept the old ones running and didn’t say so.</li></ul><h3>Good to know</h3><ul><li>KatNap never looks up where you are. It sends the place you choose to Open-Meteo.com, rounded to about a kilometre, and only while something shows the weather.</li><li>When you open a pinned page over a game, it loads again there. YouTube carries on at the same second.</li></ul></div></article>
 <article class="rel"><header><b>0.2</b><span>Felis</span><time>24 December 2026</time></header><div class="what"><p>Your Kat grows up, your games go into orbit, and KatNap moves onto your disk. It’s named after the cat star, all that is left of a constellation from 1799.</p><h3>New</h3><ul><li>Installs to a disk, with a setup you can do entirely by controller: language, Wi-Fi, look, Kat and which screen opens first</li><li>Every update makes a restore point first. Go back from Settings, the console or the start-up menu.</li><li>Updates and graphics drivers in Settings, with NVIDIA’s own driver for GTX 16, RTX 20 and newer</li><li>A full Kat maker with 47 things to change, plus expressions, poses and backgrounds for a profile picture</li><li>Share a Kat by QR code, photo, file or link, and keep your friends’ Kats in your litter</li><li>Give any Steam or Epic friend a Kat from a QR code, a photo of one or a copied code</li><li>Friends with their own Kat come first on Home. Everyone else gets a plain grey one, in a new mix each time.</li><li>The 32 worlds now wear NASA’s own maps</li><li>Games circle the planet on Home, and every game has its own page with its hours, friends and artwork</li><li>Your whole Steam and Epic library shows up by itself, with a Download button on games you don’t have yet</li><li>Your Kat and your friends’ Kats move in from Steam bios, and setup shows you how to put yours there</li><li>Launchers can run in the background: in the library, off Home, and never in the way of a game</li><li>Settings for the dock and the top bar, and for what the console’s top island shows</li><li>Much lighter on the processor and graphics card, most of all behind full-screen games</li><li>Settings for each game: frame limit, power, brightness and controller layout, and popular launch options to tick</li><li>Glass that stretches, wobbles and lights up when you press it, now on every button, menu, card and key</li><li>The song that’s playing sits in the top bar, and your Kat nods along to it</li><li>Quick look, a nap timer, phone link, window layouts, and Windows programs with a double click</li><li>Larger text, high contrast, colour filters and a screen reader</li><li>Move everything to a new PC with one file</li><li>Type fastfetch in the terminal to meet Saturn with cat ears. Its rings turn.</li><li>Press Ctrl, Alt and T to open the terminal</li></ul><h3>Good to know</h3><ul><li>So far it has only run in virtual machines, never on a real PC</li><li>Steam, Epic Games and NVIDIA’s own driver aren’t on the USB stick. They’re downloaded when you first need them.</li><li>Opening Steam from the USB stick takes a PC with 12 GB of memory. Once KatNap is installed, it doesn’t.</li><li>The installer erases the whole disk you choose. It can’t share a disk with Windows yet.</li><li>Files on the disk aren’t encrypted</li><li>KatNap’s own updates aren’t signed yet. They come from GitHub over a secure connection. Everything from Arch Linux is signed.</li><li>Needs a PC with UEFI, and Secure Boot turned off</li></ul></div></article>
 <article class="rel"><header><b>0.1</b><span>Félicette</span><time>23 December 2026</time></header><div class="what"><p>The first KatNap that starts. It’s named after the first cat in space, who flew in 1963.</p><h3>New</h3><ul><li>A desktop with a menu bar, a dock and liquid glass, in cosmic latte or one of five dark coats</li><li>A console for the TV: Home, Library, Get Apps, Your Time and Settings, all by controller</li><li>A menu over your running game, with volume, brightness, music, friends and X</li><li>Your own Kat in the menu bar, and friends’ Kats on 32 worlds</li><li>Planets and their moons while you’re away</li><li>Steam and Epic Games ready to open, and Proton for Windows games</li></ul><h3>Good to know</h3><ul><li>It runs from a USB stick or in a virtual machine, and forgets everything when you turn it off</li><li>No NVIDIA driver yet</li></ul></div></article></div>
 </section>

@@ -17,6 +17,8 @@ The ground itself isn't redrawn. NASA's material is generally free to use with c
 | Jupiter, Callisto, Saturn, Uranus, Neptune, Triton, Pluto, Charon, Eris, Haumea, Makemake | Eyes on the Solar System | eyes.nasa.gov | NASA / JPL-Caltech |
 | Miranda, Ariel, Umbriel, Titania, Oberon | NASA 3D Resources, Images and Textures | NASA | NASA / JPL-Caltech (Voyager 2) |
 
+The wallpaper Earthset is drawn from the same maps of the whole Earth and Moon.
+
 **Not photographs:** no spacecraft has visited Eris, Haumea or Makemake. Theirs are NASA's artists' idea of them.
 
 **Filled in:** Uranus's moons were only partly photographed. The gaps show other ground from the same world. NASA filled
