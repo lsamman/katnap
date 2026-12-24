@@ -134,7 +134,15 @@
   document.querySelectorAll(".intro, .coats, .facts, .habits, .rel, .ways").forEach(function (e) { come.observe(e); });
 
   // ---- light and dark ----
-  (function () { var r = $("light"), s = $("compare"); function f() { s.style.setProperty("--at", r.value + "%"); r.setAttribute("aria-valuetext", r.value + " percent light"); } r.oninput = f; f(); })();
+  (function () { var r = $("light"), s = $("compare"); function f() { s.style.setProperty("--at", r.value + "%"); r.setAttribute("aria-valuetext", Math.round(r.value) + " percent light"); } r.oninput = f; f();
+    // Anywhere on the picture takes hold of the seam, with a mouse, a pen or a finger
+    // A finger that is only scrolling past leaves it alone: it has to go sideways first, or tap
+    var held = null, from = null;
+    function to(e) { var b = s.getBoundingClientRect(); r.value = Math.max(0, Math.min(100, (e.clientX - b.left) / b.width * 100)); f(); }
+    s.addEventListener("pointerdown", function (e) { if (e.button) return; held = e.pointerId; try { s.setPointerCapture(held); } catch (x) {} if (e.pointerType === "touch") { from = e.clientX; return; } s.classList.add("held"); e.preventDefault(); r.focus({ preventScroll: true, focusVisible: false }); to(e); });
+    s.addEventListener("pointermove", function (e) { if (e.pointerId !== held) return; if (from !== null) { if (Math.abs(e.clientX - from) < 5) return; from = null; s.classList.add("held"); } to(e); });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (k) { s.addEventListener(k, function (e) { if (e.pointerId === held) { if (k === "pointerup" && from !== null) to(e); held = from = null; s.classList.remove("held"); } }); });
+  })();
 
   // ---- glass ----
   (function () {

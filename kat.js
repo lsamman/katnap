@@ -604,7 +604,7 @@ function scene(code) { var k = read(code); return k.back === 11 ? "" : doc(backd
 
 // ---- sharing ----
 // The website that shows a Kat to someone without KatNap. Empty until it's published.
-var SITE = "";
+var SITE = "https://lsamman.github.io/katnap/";
 function link(code, name) { return (SITE ? SITE + "#" : "") + modern(code) + "~" + encodeURIComponent(name || "Kat"); }
 // Finds a Kat in any text: a link, a file or something pasted. { code, name } or null
 function meet(text) {
