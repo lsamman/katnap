@@ -69,7 +69,7 @@
     + "if(ring>.5){float q=length(vec2(p.x,p.y/.462))/big,w=max(fwidth(q),1e-4);float a=band(q,2.03,2.27,w)*.8*(1.-band(q,2.21,2.218,w))+band(q,1.95,2.03,w)*.14+band(q,1.53,1.95,w)*.95;float gr=.86+.08*sin(q*210.)+.06*sin(q*517.+1.);o=vec4(vec3(.93,.82,.62)*gr,1.)*a*.88;}"
     + "float air=glow.a*(.62*exp(-max(d,0.)/(15.*unit))+.26*exp(-max(d,0.)/(58.*unit)));o=o*(1.-air*.7)+vec4(glow.rgb*air,air*.55);float on=clamp(.5-d,0.,1.);"
     + "if(on>0.){float s=min(r/big,1.);float down=degrees(acos(s))*LENS,st=degrees(LENS)/(big*sqrt(max(1.-s*s,1./big)));float u=fract(degrees(atan(p.x,-p.y))*LENS/360.+spin);vec3 c=vec3(0.);for(int i=-2;i<=2;++i)c+=textureLod(map,vec2(u,clamp((down+float(i)*.2*st)/SPAN,0.,1.)),0.).rgb;c/=5.;"
-    + "float deep=(big-r)/(300.*unit),side=(p.x+centre.x)/size.x;c*=mix(1.1,.3,smoothstep(.04,1.2,deep))*(1.-.32*smoothstep(.45,1.05,side));vec3 lit=mix(vec3(1.,.97,.91),glow.rgb,glow.a);float e=1.-smoothstep(0.,1.5,(big-r)-7.*unit);c=mix(c,lit,e*.26+(1.-smoothstep(0.,1.5,(big-r)-2.2*unit))*.42);c=mix(c,glow.rgb,glow.a*.34*exp(-(big-r)/(24.*unit)));o=mix(o,vec4(clamp(c,0.,1.),1.),on);}"
+    + "float deep=(big-r)/(300.*unit),side=(p.x+centre.x)/size.x;c*=mix(1.1,.3,smoothstep(.04,1.2,deep))*(1.-.32*smoothstep(.45,1.05,side));vec3 lit=mix(vec3(1.,.98,.95),glow.rgb,glow.a);c=mix(c,lit,exp(-(big-r)/(4.5*unit))*mix(.16,.42,glow.a));c=mix(c,glow.rgb,glow.a*.34*exp(-(big-r)/(24.*unit)));o=mix(o,vec4(clamp(c,0.,1.),1.),on);}"
     + "o_=o;}";
   // glow: red, green, blue and how much air
   var WORLDS = { mars: ["Mars", "Its volcano Olympus Mons is about two and a half times as tall as Everest.", [1, .67, .47, .5], .46], moon: ["The Moon", "The same side always faces us.", [.88, .86, .89, 0], .02], jupiter: ["Jupiter", "The Great Red Spot is a storm wider than Earth.", [1, .85, .69, .56], .7], earth: ["Earth", "The only world known to have cats.", [.5, .77, 1, .94], .5], europa: ["Europa", "There’s probably an ocean under the ice.", [.91, .88, .85, 0], .36], io: ["Io", "The most volcanic world in the Solar System.", [1, .89, .48, .25], .28] };
@@ -192,7 +192,7 @@
       ["Tiny Orbit", "19 hours. Played on Friday.", "#120d1e,#4a2a7a,#e07fd0", '<circle cx="160" cy="98" r="36" fill="#ffcf4a"/><ellipse cx="160" cy="98" rx="104" ry="30" fill="none" stroke="#fff" stroke-width="4" opacity=".55" transform="rotate(-14 160 98)"/><circle cx="258" cy="76" r="13" fill="#6fe0ff"/><circle cx="82" cy="136" r="8" fill="#ff9d8f"/>']
     ];
     var ring = $("ring"), tv = $("tv"), at = 1, pos = 1, vel = 0, drag = null, tiles, moved = 0;
-    var world = new Planet($("tvWorld"), "jupiter", function (w, h) { return { big: w * 1.25, top: 130 * dpr, unit: w / dpr / 1100 }; });
+    var BIG = 1.25, CREST = 130, world = new Planet($("tvWorld"), "jupiter", function (w, h) { return { big: w * BIG, top: CREST * dpr, unit: w / dpr / 1100 }; });
     GAMES.forEach(function (q, i) {
       var c = q[2].split(","), b = document.createElement("button"); b.className = "game"; b.tabIndex = -1; b.setAttribute("aria-label", q[0]);
       b.innerHTML = '<svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gm' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".6" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></linearGradient></defs><rect width="320" height="190" fill="url(#gm' + i + ')"/>' + q[3] + "</svg><span></span>"; b.lastChild.textContent = q[0];
@@ -205,6 +205,17 @@
       p.innerHTML = "<b></b><span></span>"; p.firstChild.textContent = f[0]; p.lastChild.textContent = f[1] >= 0 ? GAMES[f[1]][0] : f[1] === -1 ? "Your Kat" : "Napping"; if (f[1] >= 0) p.className = "on"; s.append(k, p); $("friends").appendChild(s);
       kats.push(new LiveKat(k, f[1] === -1 ? MINE : Kat.forName(f[0]), { pose: f[1] >= 0 ? 3 : f[1] === -1 ? 0 : 1, mood: f[1] === -2 ? 8 : 0, flip: off > 0 && f[1] >= 0 }));
     });
+    // Each Kat rests on the planet's own curve and leans with it, however wide the screen is
+    function seat() {
+      var c = $("tvWorld"), w = c.clientWidth, big = w * BIG; if (!w) return;
+      kats.forEach(function (k) {
+        var s = k.host.parentNode, x = s.offsetLeft - w / 2; if (!s.offsetWidth) return;
+        var ground = k.ground * k.host.offsetHeight, y = c.offsetTop + CREST + big - Math.sqrt(Math.max(0, big * big - x * x));
+        s.style.top = (y - ground + s.offsetWidth * 0.02).toFixed(1) + "px"; k.host.style.transformOrigin = "50% " + ground.toFixed(1) + "px"; k.host.style.rotate = (Math.asin(clamp(x / big, -1, 1)) * 57.3).toFixed(2) + "deg";
+        s.lastChild.style.top = (ground + s.offsetWidth * 0.1 - k.host.offsetHeight).toFixed(1) + "px";
+      });
+    }
+    new ResizeObserver(seat).observe(tv); seat();
     function name() { var i = ((Math.round(at) % n) + n) % n, q = GAMES[i], who = FRIENDS.filter(function (f) { return f[1] === i; }).map(function (f) { return f[0]; }); $("gameName").textContent = q[0]; $("gameNote").textContent = q[1] + (who.length ? " " + who.join(" and ") + (who.length > 1 ? " are" : " is") + " playing." : ""); var c = q[2].split(","); tv.style.setProperty("--g1", c[0]); tv.style.setProperty("--g2", c[1]); tiles.forEach(function (t, j) { t.classList.toggle("sel", j === i); }); }
     function step(d) { at += d; name(); still(); }
     function go(i) { var d = i - ((Math.round(at) % n) + n) % n; if (d > n / 2) d -= n; if (d < -n / 2) d += n; step(d); }

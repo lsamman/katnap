@@ -118,8 +118,10 @@ function roll(next, dressed) {
     if (dressed) { pick("hat", 1, 0.45); pick("hatc", 1); pick("face", 1, 0.2); pick("facec", 1); pick("neck", 1, 0.35); pick("neckc", 1); pick("outfit", 1, 0.3); pick("outfitc", 1); }
     return c;
 }
+// Someone whose Kat nobody knows: plain grey, with nothing on it
+var BASE = set(PLAIN, "coat", 5);
 function surprise() { return roll(Math.random, true); }
-// Someone who hasn't made a Kat always gets the same one, from their name
+// Always the same made-up Kat for the same name. The website's pretend friends use it
 function forName(name) {
     var h = 2166136261, s = String(name);
     for (var i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0;
@@ -632,7 +634,7 @@ function sample(code, i, v, o) {
 }
 function url(svg) { return svg ? "data:image/svg+xml;utf8," + encodeURIComponent(svg) : ""; }
 
-var all = { AT, BROWS, COATS, COLOURS, EARS, EVERYDAY, EYES, GROUPS, HEADS, INK, LENGTH, MOODS, PARTS, PLAIN, POSE, POSES, ROOM, SECTIONS, SITE, SPACE, backdrop, body, card, coatOf, count, dark, defs, disc, doc, eye, faceWear, find, flip, forName, get, hat, hatBack, head, headPath, heart, hex, holiday, layers, light, link, locked, markOf, meet, mix, modern, mouth, neck, ok, pad, pale, parts, paw, pawBox, pen, picture, plainText, planet, pupil, put, read, rgb, roll, sample, scene, set, shape, shows, slide, star, star5, surprise, thing, tone, url, wholeHead, wholeKat };
+var all = { AT, BASE, BROWS, COATS, COLOURS, EARS, EVERYDAY, EYES, GROUPS, HEADS, INK, LENGTH, MOODS, PARTS, PLAIN, POSE, POSES, ROOM, SECTIONS, SITE, SPACE, backdrop, body, card, coatOf, count, dark, defs, disc, doc, eye, faceWear, find, flip, forName, get, hat, hatBack, head, headPath, heart, hex, holiday, layers, light, link, locked, markOf, meet, mix, modern, mouth, neck, ok, pad, pale, parts, paw, pawBox, pen, picture, plainText, planet, pupil, put, read, rgb, roll, sample, scene, set, shape, shows, slide, star, star5, surprise, thing, tone, url, wholeHead, wholeKat };
 Object.defineProperty(all, "SITE", { get: function () { return SITE; }, set: function (v) { SITE = v; } });
 return all;
 })();

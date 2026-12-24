@@ -144,9 +144,9 @@ h1 span:nth-child(2) { animation-delay: 0.06s; } h1 span:nth-child(3) { animatio
 .game.sel { box-shadow: 0 0 0 4px #fff8e7, 0 16px 44px #0008; }
 .game:active { transform: none; cursor: grabbing; }
 .tv .world { height: calc(27% + 130px); bottom: 0; }
-.friends { position: absolute; left: 0; right: 0; bottom: 27%; height: 0; }
-.friend { --s: clamp(92px, 11.5vw, 140px); position: absolute; left: calc(50% + var(--o) * 13.6%); width: var(--s); translate: -50% 0; bottom: calc(var(--s) * -0.62 + var(--o) * var(--o) * -5.4px); rotate: calc(var(--o) * 5.6deg); }
-.friend p { rotate: calc(var(--o) * -5.6deg); background: #120d1ee0; border-radius: 16px; padding: 4px 13px 6px; text-align: center; line-height: 1.22; font-size: 0.86rem; width: max-content; margin: 0 auto; translate: calc((var(--s) - 100%) / 2) 0; position: relative; box-shadow: inset 0 0 0 1px #ffffff26; }
+.friends { position: absolute; left: 0; right: 0; top: 0; height: 0; }
+.friend { --s: clamp(92px, 11.5vw, 140px); position: absolute; left: calc(50% + var(--o) * 13.6%); width: var(--s); translate: -50% 0; }   /* its height and lean are set in scene.js */
+.friend p { background: #120d1ee0; border-radius: 16px; padding: 4px 13px 6px; text-align: center; line-height: 1.22; font-size: 0.86rem; width: max-content; margin: 0 auto; translate: calc((var(--s) - 100%) / 2) 0; position: relative; box-shadow: inset 0 0 0 1px #ffffff26; }
 .friend b { display: block; font-weight: 600; } .friend span { color: #e4dcea; font-size: 0.8rem; } .friend .on span { color: #8ff0b4; }
 .tvkeys { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; background: #120d1ee0; border-radius: 99px; padding: 5px 18px 5px 6px; font-size: 0.86rem; white-space: nowrap; box-shadow: inset 0 0 0 1px #ffffff26; }
 .tvkeys button { width: 44px; min-height: 36px; padding: 0; font-size: 0.8rem; } .tvkeys span { margin-left: 8px; color: #e4dcea; }
