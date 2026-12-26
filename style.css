@@ -163,6 +163,13 @@ h1 span:nth-child(2) { animation-delay: 0.06s; } h1 span:nth-child(3) { animatio
 #saturn { position: absolute; inset: 0; width: 100%; height: 100%; }
 .away .intro { position: relative; padding-top: clamp(40px, 8vh, 90px); }
 
+/* A picture with words beside it */
+.duo { max-width: 1180px; margin: clamp(80px, 11vh, 130px) auto 0; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+.duo img { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.4vw, 18px); box-shadow: 0 0 0 1px #ffffff2e, 0 30px 80px #0a071699; }
+.duo p { margin-top: 14px; color: var(--soft); font-size: 1.08rem; text-wrap: pretty; }
+.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); } .flip img { order: 1; }
+.katpart .duo { padding: 0; }
+
 /* Kats */
 .katpart { max-width: 1208px; margin: 0 auto; padding: 110px 24px 60px; }
 .habits { list-style: none; padding: 0; margin: 50px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; text-align: center; }
@@ -277,7 +284,7 @@ footer { background: var(--latte); color: #5f4b60; font-size: 0.9rem; padding: 2
   .ways, .three { grid-template-columns: minmax(0, 1fr); }
   .facts, .habits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .knobs { grid-template-columns: repeat(2, minmax(0, 170px)); }
-  .rel { grid-template-columns: minmax(0, 1fr); }
+  .rel, .duo, .flip { grid-template-columns: minmax(0, 1fr); } .flip img { order: 0; }
 }
 @media (max-width: 760px) {
   .friend.farther { display: none; } .friend { left: calc(50% + var(--o) * 19.5%); }
